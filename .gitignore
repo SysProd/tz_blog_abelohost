@@ -1,0 +1,12 @@
+# Зависимости
+/vendor/
+
+# Локальные настройки (пароли и т.д.)
+.env
+
+# Smarty
+/storage/smarty/compile/
+/storage/smarty/cache/
+
+# Логи (в prod пишутся сюда при APP_DEBUG=false)
+/storage/logs/*.log

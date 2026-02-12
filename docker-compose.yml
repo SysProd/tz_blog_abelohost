@@ -1,0 +1,42 @@
+# PHP 8.2 + MySQL 8. Веб через встроенный сервер (см. README).
+
+services:
+  app:
+    build: .
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: php -S 0.0.0.0:8000 -t public
+    ports:
+      - "8000:8000"
+    environment:
+      DB_HOST: db
+      DB_NAME: tz_blog
+      DB_USER: tz_blog
+      DB_PASSWORD: tz_blog
+    depends_on:
+      db:
+        condition: service_healthy
+    profiles:
+      - with-php
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: tz_blog
+      MYSQL_USER: tz_blog
+      MYSQL_PASSWORD: tz_blog
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db_data:

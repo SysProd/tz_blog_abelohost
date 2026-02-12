@@ -1,0 +1,13 @@
+{
+    "name": "tz/blog",
+    "description": "Минималистичный блог на PHP + Smarty",
+    "require": {
+        "php": ">=8.1",
+        "smarty/smarty": "^4.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    }
+}

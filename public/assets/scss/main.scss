@@ -1,0 +1,506 @@
+// Базовые стили
+// Переменные
+$color-bg: #fafafa;
+$color-surface: #fff;
+$color-text: #1a1a1a;
+$color-text-muted: #666;
+$color-border: #e0e0e0;
+$color-link: #2563eb;
+$color-link-hover: #1d4ed8;
+$color-header-bg: #1e3a5f;
+$color-header-text: #fff;
+
+$font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-size-base: 1rem;
+$line-height: 1.6;
+$max-width: 720px;
+$max-width-wide: 960px;
+$space-unit: 1rem;
+$space-lg: 2rem;
+$radius: 6px;
+$shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+// Базовые сбросы и типографика
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: $font-sans;
+  font-size: $font-size-base;
+  line-height: $line-height;
+  color: $color-text;
+  background-color: $color-bg;
+}
+
+a {
+  color: $color-link;
+  text-decoration: none;
+
+  &:hover {
+    color: $color-link-hover;
+    text-decoration: underline;
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+// Контейнер
+.container {
+  width: 100%;
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 $space-unit;
+}
+
+.container--wide {
+  max-width: $max-width-wide;
+}
+
+// Шапка: тёмно-синяя полоса, белый текст (по примеру заказчика)
+.site-header {
+  padding: $space-lg 0;
+  background: $color-header-bg;
+  border-bottom: none;
+}
+
+.site-logo {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: $color-header-text;
+
+  &:hover {
+    text-decoration: none;
+    color: $color-header-text;
+    opacity: 0.9;
+  }
+}
+
+// Подвал: та же полоса, текст по центру
+.site-footer {
+  margin-top: $space-lg;
+  padding: 0.75rem 0;
+  background: $color-header-bg;
+  border-top: none;
+  color: $color-header-text;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.footer-copy {
+  color: $color-header-text;
+}
+
+// Основной контент
+.site-main {
+  padding: $space-lg 0;
+  min-height: 80vh;
+}
+
+.page-title {
+  margin: 0 0 $space-unit;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Блок категории на главной: заголовок и «Все статьи» в одной строке
+.category-section {
+  margin-bottom: $space-lg;
+}
+
+.category-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-unit;
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.link-view-all {
+  font-size: 0.9rem;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.section-desc {
+  margin: 0 0 $space-unit;
+  color: $color-text-muted;
+  font-size: 0.95rem;
+}
+
+// Список постов
+.post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post-item {
+  margin-bottom: 0;
+  display: flex;
+}
+
+// Сетка: на малых экранах 1 колонка, на планшетах 2, на десктопе 3
+.post-list-grid {
+  display: grid;
+  gap: $space-lg;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 600px) {
+  .post-list-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .post-list-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.post-card {
+  background: $color-surface;
+  border-radius: $radius;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.post-card-image-wrap {
+  display: block;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.post-card-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  vertical-align: top;
+}
+
+.post-card-body {
+  padding: $space-unit;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.post-card-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+
+  a {
+    color: inherit;
+
+    &:hover {
+      color: $color-link;
+    }
+  }
+}
+
+.post-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-unit;
+  font-size: 0.8rem;
+  color: $color-text-muted;
+  margin-bottom: 0.5rem;
+  flex-shrink: 0;
+
+  .post-card-body > &:last-child {
+    margin-top: auto;
+  }
+}
+
+.post-card-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.icon-eye {
+  opacity: 0.75;
+}
+
+.post-card-desc {
+  margin: 0 0 $space-unit;
+  color: $color-text-muted;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  flex-grow: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.post-card-read-more {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-top: auto;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+// Страница категории
+.category-header {
+  margin-bottom: $space-lg;
+}
+
+.category-desc {
+  margin: 0 0 $space-unit;
+  color: $color-text-muted;
+}
+
+.category-toolbar {
+  margin-top: $space-unit;
+  font-size: 0.9rem;
+}
+
+.sort-label {
+  margin-right: 0.5rem;
+  color: $color-text-muted;
+}
+
+.sort-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-right: $space-unit;
+  text-decoration: none;
+
+  &.is-active {
+    font-weight: 600;
+    color: $color-text;
+  }
+}
+
+.sort-arrow {
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+// Пагинация
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: $space-unit;
+  margin-top: $space-lg;
+  padding-top: $space-unit;
+  border-top: 1px solid $color-border;
+}
+
+.pagination-info {
+  color: $color-text-muted;
+  font-size: 0.9rem;
+}
+
+// Одна статья
+.single-post {
+  margin-bottom: $space-lg;
+}
+
+.post-header {
+  margin-bottom: $space-unit;
+}
+
+.post-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.75rem;
+  font-size: 0.9rem;
+  color: $color-text-muted;
+
+  .post-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+
+    & + .post-meta-item::before {
+      content: "·";
+      margin-right: 0.75rem;
+      font-weight: 600;
+      color: $color-border;
+    }
+  }
+
+  .post-views .icon-eye {
+    opacity: 0.75;
+  }
+
+  .post-cat-link {
+    &:hover {
+      text-decoration: underline;
+      color: $color-link;
+    }
+  }
+}
+
+.post-figure {
+  margin: 0 0 $space-unit;
+}
+
+.post-image {
+  width: 100%;
+  border-radius: $radius;
+}
+
+.post-content {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+// Похожие статьи
+.similar-posts {
+  margin-top: $space-lg;
+  padding-top: $space-lg;
+  border-top: 1px solid $color-border;
+}
+
+.similar-title {
+  margin: 0 0 $space-unit;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.post-list-inline {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: $space-unit;
+}
+
+.similar-card {
+  display: block;
+  padding: $space-unit;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  text-decoration: none;
+  color: inherit;
+
+  &:hover {
+    border-color: $color-link;
+    color: $color-link;
+  }
+}
+
+.similar-card-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.similar-card-title {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.similar-card-date {
+  font-size: 0.8rem;
+  color: $color-text-muted;
+}
+
+.empty-state {
+  color: $color-text-muted;
+  font-style: italic;
+}
+
+// Страница ошибки (404, 500): по центру экрана по вертикали и горизонтали
+.error-body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.error-page {
+  text-align: center;
+  padding: 3rem $space-unit;
+  max-width: 28rem;
+}
+
+.error-page-code {
+  margin: 0 0 0.5rem;
+  font-size: 3rem;
+  font-weight: 700;
+  color: $color-text-muted;
+  line-height: 1;
+}
+
+.error-page-title {
+  margin: 0 0 $space-unit;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: $color-text;
+}
+
+.error-page-text {
+  margin: 0 0 $space-lg;
+  color: $color-text-muted;
+  font-size: 0.95rem;
+}
+
+.error-page-link {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  background: $color-text;
+  color: $color-surface;
+  border-radius: $radius;
+  font-weight: 500;
+
+  &:hover {
+    background: darken($color-text, 8%);
+    color: $color-surface;
+    text-decoration: none;
+  }
+}
